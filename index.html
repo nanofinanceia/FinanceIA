@@ -1,0 +1,2328 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinanceIA - Demonstrações Financeiras com IA</title>
+    <!-- Tipografia Profissional SaaS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+    
+    <style>
+
+        /* Variáveis de Design System - Azul Marcante */
+        :root {
+            --blue-deep: #091534;
+            --blue-dark: #0f2557;
+            --blue-royal: #1d4ed8;
+            --blue-primary: #2563eb;
+            --blue-bright: #3b82f6;
+            --cyan-accent: #0ea5e9;
+            --cyan-glow: #38bdf8;
+            --bg-light: #f4f7fc;
+            --text-dark: #0f172a;
+            --text-body: #334155;
+            --text-muted: #64748b;
+            --white: #ffffff;
+        }
+
+        /* Reset Universal Corrigido */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-body);
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .logo, .price {
+            font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+            color: var(--text-dark);
+            letter-spacing: -0.02em;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 50px 20px;
+        }
+
+        /* ================= ANIMAÇÕES KEYFRAMES ================= */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(28px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes floatCard {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes growBar {
+            from {
+                transform: scaleX(0);
+            }
+            to {
+                transform: scaleX(1);
+            }
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.55), 0 10px 25px -5px rgba(37, 99, 235, 0.5);
+            }
+            50% {
+                box-shadow: 0 0 0 10px rgba(37, 99, 235, 0), 0 14px 30px -5px rgba(14, 165, 233, 0.65);
+            }
+        }
+
+        @keyframes shineSweep {
+            0% { left: -75%; }
+            100% { left: 125%; }
+        }
+
+        /* Classes de Revelação no Scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ================= NAVBAR (HEADER) ================= */
+        header {
+            background: rgba(9, 21, 52, 0.92);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(56, 189, 248, 0.18);
+            box-shadow: 0 10px 30px -10px rgba(9, 21, 52, 0.6);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 16px 20px;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 800;
+            text-decoration: none;
+            background: linear-gradient(90deg, #ffffff 30%, #38bdf8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        nav a:not(.btn-nav) {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 15px;
+            position: relative;
+            padding: 4px 0;
+            transition: color 0.3s ease;
+        }
+
+        nav a:not(.btn-nav)::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background: linear-gradient(90deg, #3b82f6, #38bdf8);
+            transition: width 0.3s ease;
+        }
+
+        nav a:not(.btn-nav):hover {
+            color: #ffffff;
+        }
+
+        nav a:not(.btn-nav):hover::after {
+            width: 100%;
+        }
+
+        .btn-nav {
+            background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 14px;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.45);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+        }
+
+        .btn-nav:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(14, 165, 233, 0.6);
+            filter: brightness(1.08);
+        }
+
+        /* ================= SEÇÃO HERO ================= */
+        .hero {
+            background:
+                radial-gradient(circle at 82% 22%, rgba(14, 165, 233, 0.28) 0%, transparent 45%),
+                radial-gradient(circle at 12% 80%, rgba(37, 99, 235, 0.35) 0%, transparent 50%),
+                linear-gradient(135deg, #091534 0%, #0f296b 55%, #1d4ed8 100%);
+            color: white;
+            padding: 64px 20px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Grade sutil de fundo tecnológico */
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 32px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-text {
+            flex: 1;
+            padding-bottom: 72px;
+            animation: fadeUp 0.85s ease-out forwards;
+        }
+
+        /* Badge de destaque caso queira usar no HTML da Parte 2 */
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(56, 189, 248, 0.14);
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            color: #7dd3fc;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            color: #ffffff;
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 22px;
+            line-height: 1.15;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(90deg, #60a5fa, #38bdf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            color: #dbeafe;
+            font-size: 19px;
+            margin-bottom: 36px;
+            max-width: 560px;
+        }
+
+        /* BOTÃO CTA PRINCIPAL DE ALTO IMPACTO */
+        .btn-primary {
+            position: relative;
+            overflow: hidden;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%);
+            color: #ffffff;
+            padding: 16px 34px;
+            border: none;
+            border-radius: 12px;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 0.01em;
+            cursor: pointer;
+            box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.55);
+            animation: pulseGlow 3s infinite;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+        }
+
+        .btn-primary::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -75%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+            transform: skewX(-25deg);
+            animation: shineSweep 4s infinite;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 16px 32px -4px rgba(14, 165, 233, 0.65);
+            filter: brightness(1.08);
+        }
+
+        /* Botão Secundário (caso use ao lado do CTA principal) */
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            color: #ffffff;
+            padding: 15px 28px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            margin-left: 12px;
+            transition: all 0.25s ease;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.16);
+            border-color: #38bdf8;
+            transform: translateY(-2px);
+        }
+
+        /* Robô Nano fixo, grande e encostado próximo à linha branca inferior */
+        .hero-robo-container {
+            flex: 1.05;
+            display: flex;
+            justify-content: flex-end;
+            align-items: flex-end;
+            align-self: flex-end;
+            width: 100%;
+            position: relative;
+            padding-bottom: 0;
+            margin-bottom: 0;
+        }
+
+        .robo-nano-animado {
+            display: block;
+            width: 100%;
+            max-width: 530px;
+            height: auto;
+            object-fit: contain;
+            mix-blend-mode: lighten;
+            transform: translate(18px, 12px);
+            animation: none;
+        }
+
+        .chart-header {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            color: #f8fafc;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+            padding-bottom: 12px;
+        }
+
+        .chart-item {
+            margin-bottom: 22px;
+        }
+
+        .chart-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .chart-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            font-weight: 500;
+            color: #e2e8f0;
+            margin-bottom: 8px;
+        }
+
+        .chart-bar-bg {
+            background-color: rgba(255, 255, 255, 0.12);
+            height: 14px;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .chart-bar {
+            height: 100%;
+            border-radius: 999px;
+            transform-origin: left;
+            animation: growBar 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .bar-receita {
+            width: 100%;
+            background: linear-gradient(90deg, #059669, #34d399);
+            box-shadow: 0 0 12px rgba(16, 185, 129, 0.5);
+        }
+        .bar-despesa {
+            width: 68%;
+            background: linear-gradient(90deg, #dc2626, #f87171);
+            animation-delay: 0.15s;
+        }
+        .bar-lucro {
+            width: 32%;
+            background: linear-gradient(90deg, #2563eb, #38bdf8);
+            box-shadow: 0 0 12px rgba(56, 189, 248, 0.6);
+            animation-delay: 0.3s;
+        }
+
+        /* ================= BALÃO DE ESTATÍSTICA EM DESTAQUE ================= */
+        .stat-box {
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            border: 1px solid #93c5fd;
+            border-left: 6px solid #1d4ed8;
+            padding: 28px 32px;
+            border-radius: 14px;
+            margin: 10px auto 30px;
+            max-width: 860px;
+            text-align: center;
+            box-shadow: 0 12px 28px -8px rgba(37, 99, 235, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-box:hover {
+            transform: translateY(-3px);
+        }
+
+        .stat-box p {
+            font-size: 19px;
+            color: #1e3a8a;
+            font-weight: 700;
+        }
+    
+
+        /* ================= SEÇÕES E TÍTULOS ================= */
+        section {
+            padding: 75px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        section:nth-of-type(even) {
+            background-color: #ffffff;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 50px;
+            position: relative;
+            color: #091534;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 72px;
+            height: 4px;
+            background: linear-gradient(90deg, #1d4ed8, #0ea5e9);
+            margin: 14px auto 0;
+            border-radius: 999px;
+        }
+
+        /* ================= GRID DE RECURSOS / CARDS ================= */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background-color: #ffffff;
+            padding: 36px 28px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.06);
+            border: 1px solid #e2e8f0;
+            border-top: 4px solid #2563eb;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 35px -10px rgba(37, 99, 235, 0.18);
+            border-color: #3b82f6;
+        }
+
+        .card h3 {
+            margin-bottom: 14px;
+            font-size: 21px;
+            color: #0f2557;
+        }
+
+        /* ================= SEÇÃO CONTEÚDOS (BLOG DINÂMICO) ================= */
+        .blog-card {
+            text-align: left;
+            overflow: hidden;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border-top: 4px solid #0ea5e9;
+        }
+
+        .blog-content {
+            padding: 28px;
+        }
+
+        .blog-tag {
+            display: inline-block;
+            background: linear-gradient(135deg, #dbeafe, #e0f2fe);
+            color: #1d4ed8;
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .blog-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 18px;
+            color: #1d4ed8;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+            transition: gap 0.25s ease, color 0.25s ease;
+        }
+
+        .blog-link:hover {
+            color: #0ea5e9;
+            gap: 10px;
+        }
+
+        .loading-text {
+            grid-column: 1 / -1;
+            text-align: center;
+            color: var(--text-muted);
+            font-style: italic;
+            padding: 20px;
+        }
+
+        /* ================= TABELA DE PLANOS (DESTAQUE MÁXIMO) ================= */
+        .plans-container {
+            display: flex;
+            justify-content: center;
+            align-items: stretch;
+            gap: 32px;
+            flex-wrap: wrap;
+        }
+
+        .plan-card {
+            background-color: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 20px;
+            padding: 42px 34px;
+            width: 340px;
+            text-align: center;
+            box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.07);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .plan-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 35px -10px rgba(37, 99, 235, 0.16);
+        }
+
+        .plan-card.premium {
+            background: linear-gradient(180deg, #ffffff 0%, #eff6ff 100%);
+            border: 2px solid #2563eb;
+            position: relative;
+            transform: scale(1.03);
+            box-shadow: 0 22px 45px -10px rgba(37, 99, 235, 0.28);
+        }
+
+        .plan-card.premium:hover {
+            transform: scale(1.05) translateY(-4px);
+            box-shadow: 0 28px 50px -10px rgba(37, 99, 235, 0.36);
+        }
+
+        .plan-badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #1d4ed8 0%, #0ea5e9 100%);
+            color: white;
+            padding: 6px 18px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            box-shadow: 0 6px 15px rgba(37, 99, 235, 0.4);
+            white-space: nowrap;
+        }
+
+        .price {
+            font-size: 40px;
+            font-weight: 800;
+            color: #091534;
+            margin: 20px 0;
+        }
+
+        .plan-features {
+            list-style: none;
+            margin-bottom: 32px;
+            text-align: left;
+        }
+
+        .plan-features li {
+            margin-bottom: 12px;
+            color: #334155;
+            font-size: 15px;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .plan-features li::before {
+            content: "✓";
+            color: #2563eb;
+            background: #dbeafe;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 800;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        /* ================= CENTRAL DE AJUDA & FAQ ================= */
+        .help-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+        }
+
+        details {
+            background-color: #ffffff;
+            padding: 18px 20px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #cbd5e1;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        details:hover, details[open] {
+            border-color: #2563eb;
+            box-shadow: 0 8px 20px -6px rgba(37, 99, 235, 0.14);
+        }
+
+        summary {
+            font-weight: 700;
+            cursor: pointer;
+            outline: none;
+            color: #091534;
+            font-size: 16px;
+        }
+
+        details p {
+            margin-top: 12px;
+            color: #475569;
+            font-size: 15px;
+            line-height: 1.65;
+        }
+
+        /* ================= FORMULÁRIO DE CONTATO ================= */
+        form {
+            background-color: #ffffff;
+            padding: 34px;
+            border-radius: 16px;
+            border: 1px solid #cbd5e1;
+            box-shadow: 0 12px 30px -8px rgba(15, 23, 42, 0.08);
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: #0f172a;
+            font-size: 14px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 15px;
+            outline: none;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        input:focus, textarea:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+        }
+
+        .social-links {
+            margin-top: 22px;
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .social-btn {
+            text-decoration: none;
+            color: #1d4ed8;
+            background: #eff6ff;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.25s ease;
+        }
+
+        .social-btn:hover {
+            background: #2563eb;
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        .success-box {
+            background-color: #ecfdf5;
+            border: 2px solid #10b981;
+            padding: 40px 30px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.15);
+        }
+
+        .success-icon {
+            font-size: 50px;
+            color: #10b981;
+            margin-bottom: 15px;
+        }
+
+        .success-box h4 {
+            color: #065f46;
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        .success-box p {
+            color: #047857;
+            font-size: 15px;
+        }
+
+        /* ================= SEÇÃO QUEM SOMOS ================= */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 24px;
+        }
+
+        .member-card {
+            background-color: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-bottom: 4px solid #2563eb;
+            border-radius: 16px;
+            padding: 26px 20px;
+            text-align: center;
+            box-shadow: 0 8px 20px -6px rgba(15, 23, 42, 0.06);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        .member-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 30px -8px rgba(37, 99, 235, 0.2);
+            border-color: #0ea5e9;
+        }
+
+        footer {
+            background: linear-gradient(180deg, #091534 0%, #050b1c 100%);
+            color: #cbd5e1;
+            text-align: center;
+            padding: 32px 20px;
+            font-size: 14px;
+            border-top: 1px solid rgba(56, 189, 248, 0.2);
+        }
+
+    /* ================= BOTÃO FLUTUANTE CHATBOT NANO ================= */
+.chatbot-float-btn {
+    position: fixed;
+    right: 26px;
+    bottom: 24px;
+    z-index: 9999;
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 24px 10px 10px;
+    border: 2px solid rgba(167, 243, 208, 0.55);
+    border-radius: 999px;
+    background: linear-gradient(135deg, #059669 0%, #10b981 55%, #047857 100%);
+    color: #ffffff;
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow:
+        0 14px 32px -6px rgba(5, 150, 105, 0.65),
+        0 0 0 0 rgba(16, 185, 129, 0.55);
+    animation:
+        nanoFlutuar 3.2s ease-in-out infinite,
+        nanoPulsoOnda 2.4s infinite;
+    transition: transform 0.25s ease, filter 0.25s ease;
+    overflow: visible;
+}
+
+.chatbot-float-btn:hover {
+    transform: translateY(-4px) scale(1.04);
+    filter: brightness(1.07);
+}
+
+/* Avatar circular maior com a foto do robô */
+.chatbot-avatar-wrap {
+    position: relative;
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    padding: 3px;
+    background: linear-gradient(135deg, #ffffff, #6ee7b7);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Anel duplo girando/pulsando em volta do avatar */
+.chatbot-avatar-wrap::before {
+    content: '';
+    position: absolute;
+    inset: -7px;
+    border-radius: 50%;
+    border: 2px solid rgba(16, 185, 129, 0.45);
+    animation: nanoAnelExpandir 2.4s ease-out infinite;
+    pointer-events: none;
+}
+
+.chatbot-avatar-img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+    background-color: #091534;
+}
+
+.chatbot-float-label {
+    color: #ffffff;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+/* Bolinha verde clara de status online à direita */
+.chatbot-online-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: #a7f3d0;
+    box-shadow: 0 0 10px #a7f3d0;
+    animation: nanoPiscarStatus 1.6s ease-in-out infinite;
+    flex-shrink: 0;
+}
+
+/* Balão vermelho "Olá!" com contador "1" */
+.chatbot-ola-badge {
+    position: absolute;
+    top: -22px;
+    right: 48px;
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 800;
+    padding: 4px 12px;
+    border-radius: 12px;
+    box-shadow: 0 6px 14px rgba(220, 38, 38, 0.45);
+    animation: nanoBalaoPular 2.8s ease-in-out infinite;
+    pointer-events: none;
+}
+
+/* Triângulo/pontinha inferior do balão "Olá!" */
+.chatbot-ola-badge::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 12px;
+    width: 10px;
+    height: 10px;
+    background: #dc2626;
+    transform: rotate(45deg);
+    border-radius: 1px;
+}
+
+/* Bolinha "1" no canto superior direito do "Olá!" */
+.chatbot-ola-count {
+    position: absolute;
+    top: -7px;
+    right: -7px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #b91c1c;
+    border: 2px solid #ffffff;
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Estrelinhas brilhando ao redor do botão */
+.chatbot-sparkle {
+    position: absolute;
+    color: #10b981;
+    font-weight: 900;
+    pointer-events: none;
+    animation: nanoBrilhoEstrela 2.2s ease-in-out infinite;
+}
+
+.chatbot-sparkle.s1 {
+    top: -20px;
+    left: 38px;
+    font-size: 20px;
+    animation-delay: 0s;
+}
+
+.chatbot-sparkle.s2 {
+    top: -8px;
+    right: -14px;
+    font-size: 15px;
+    animation-delay: 0.7s;
+}
+
+.chatbot-sparkle.s3 {
+    bottom: -12px;
+    left: -10px;
+    font-size: 14px;
+    animation-delay: 1.4s;
+}
+
+/* ================= ANIMAÇÕES DO CHATBOT NANO ================= */
+@keyframes nanoFlutuar {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+@keyframes nanoPulsoOnda {
+    0% {
+        box-shadow:
+            0 14px 32px -6px rgba(5, 150, 105, 0.65),
+            0 0 0 0 rgba(16, 185, 129, 0.55);
+    }
+    70% {
+        box-shadow:
+            0 14px 32px -6px rgba(5, 150, 105, 0.65),
+            0 0 0 18px rgba(16, 185, 129, 0);
+    }
+    100% {
+        box-shadow:
+            0 14px 32px -6px rgba(5, 150, 105, 0.65),
+            0 0 0 0 rgba(16, 185, 129, 0);
+    }
+}
+
+@keyframes nanoAnelExpandir {
+    0% {
+        transform: scale(0.95);
+        opacity: 0.85;
+    }
+    100% {
+        transform: scale(1.32);
+        opacity: 0;
+    }
+}
+
+@keyframes nanoBalaoPular {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-5px) rotate(-2deg);
+    }
+}
+
+@keyframes nanoBrilhoEstrela {
+    0%, 100% {
+        transform: scale(0.75) rotate(0deg);
+        opacity: 0.45;
+    }
+    50% {
+        transform: scale(1.25) rotate(18deg);
+        opacity: 1;
+    }
+}
+
+@keyframes nanoPiscarStatus {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.45;
+        transform: scale(0.85);
+    }
+}
+
+/* Ajuste no celular para não cobrir a tela toda */
+@media (max-width: 600px) {
+    .chatbot-float-btn {
+        right: 14px;
+        bottom: 14px;
+        padding: 8px 18px 8px 8px;
+        font-size: 15px;
+    }
+
+    .chatbot-avatar-wrap {
+        width: 52px;
+        height: 52px;
+    }
+}
+        /* ================= RESPONSIVO ================= */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 14px;
+            }
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 14px;
+            }
+            .hero {
+                padding: 75px 20px;
+            }
+            .hero-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            .hero h1 {
+                font-size: 34px;
+            }
+            .btn-secondary {
+                margin-left: 0;
+                margin-top: 12px;
+                width: 100%;
+            }
+            .btn-primary {
+                width: 100%;
+            }
+            .hero-chart-card {
+                margin: 0 auto;
+                animation: none;
+            }
+            .plan-card.premium {
+                transform: scale(1);
+            }
+            .chatbot-float-btn {
+                right: 18px;
+                bottom: 18px;
+                width: 58px;
+                height: 58px;
+                padding: 0;
+                justify-content: center;
+                border-radius: 50%;
+            }
+            .chatbot-float-icon {
+                width: 34px;
+                height: 34px;
+            }
+            .chatbot-float-label {
+                display: none;
+            }
+        }
+        /* ================= SEÇÃO QUEM SOMOS (CARROSSEL) ================= */
+.quem-somos-section {
+    background-color: #ffffff;
+    padding: 75px 0 85px;
+    overflow: hidden;
+}
+
+.quem-somos-header {
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto 48px;
+    padding: 0 20px;
+}
+
+.quem-somos-header h2 {
+    font-size: 36px;
+    font-weight: 800;
+    color: #091534;
+    margin-bottom: 12px;
+}
+
+.quem-somos-linha {
+    width: 48px;
+    height: 4px;
+    background: linear-gradient(90deg, #2563eb, #38bdf8);
+    border-radius: 999px;
+    margin: 0 auto 16px;
+}
+
+.quem-somos-header p {
+    color: #475569;
+    font-size: 16px;
+}
+
+.equipe-carrossel {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    padding: 12px 0 24px;
+}
+
+/* Fade suave nas pontas esquerda e direita */
+.equipe-carrossel::before,
+.equipe-carrossel::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 70px;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.equipe-carrossel::before {
+    left: 0;
+    background: linear-gradient(to right, #ffffff, transparent);
+}
+
+.equipe-carrossel::after {
+    right: 0;
+    background: linear-gradient(to left, #ffffff, transparent);
+}
+
+.equipe-track {
+    display: flex;
+    gap: 28px;
+    width: max-content;
+    animation: girarEquipe 28s linear infinite;
+}
+
+.equipe-carrossel:hover .equipe-track {
+    animation-play-state: paused;
+}
+
+.membro-card {
+    flex: 0 0 290px; /* Cartão mais largo para caber foto maior */
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    padding: 20px 18px 22px;
+    text-align: center;
+    box-shadow: 0 10px 25px -12px rgba(15, 23, 42, 0.14);
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.membro-card:hover {
+    transform: translateY(-6px);
+    border-color: #38bdf8;
+    box-shadow: 0 18px 32px -12px rgba(37, 99, 235, 0.25);
+}
+
+/* Foto/quadrado bem maior */
+.membro-foto-wrap {
+    width: 100%;
+    aspect-ratio: 1 / 1; /* Mantém sempre quadrado perfeito em qualquer largura */
+    margin: 0 auto 16px;
+    border-radius: 16px;
+    padding: 4px;
+    background: linear-gradient(135deg, #2563eb, #38bdf8);
+}
+
+.membro-foto-wrap img {
+    width: 100%;
+    height: 100%;
+    border-radius: 13px;
+    object-fit: cover;
+    object-position: center top;
+    background-color: #f1f5f9;
+    display: block;
+}
+.membro-nome {
+    font-size: 17px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 4px;
+}
+
+.membro-cargo {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #2563eb;
+}
+
+@keyframes girarEquipe {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+/* ================= VITRINE INTERATIVA (TEMA ESCURO HARMONIZADO) ================= */
+.app-showcase-wrap {
+    max-width: 1040px;
+    margin: 56px auto 32px;
+    padding: 36px 24px;
+    background: linear-gradient(180deg, #0b1324 0%, #0f1c36 100%);
+    border: 1px solid rgba(59, 130, 246, 0.25);
+    border-radius: 24px;
+    box-shadow: 0 24px 50px -18px rgba(2, 6, 23, 0.45);
+    text-align: center;
+}
+
+.app-showcase-badge {
+    display: inline-block;
+    background: rgba(37, 99, 235, 0.22);
+    color: #93c5fd;
+    border: 1px solid rgba(96, 165, 250, 0.35);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+}
+
+.app-showcase-header h3 {
+    font-size: 28px;
+    font-weight: 800;
+    color: #f8fafc;
+    margin: 0 0 8px;
+}
+
+.app-showcase-header p {
+    color: #cbd5e1;
+    font-size: 16px;
+    max-width: 640px;
+    margin: 0 auto 24px;
+}
+
+.app-showcase-tabs {
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.app-tab-btn {
+    border: 1px solid rgba(148, 163, 184, 0.3);
+    background: rgba(15, 23, 42, 0.75);
+    color: #cbd5e1;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 10px 18px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.app-tab-btn:hover {
+    border-color: #60a5fa;
+    color: #ffffff;
+    background: rgba(30, 58, 138, 0.45);
+}
+
+.app-tab-btn.is-active {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    border-color: #60a5fa;
+    color: #ffffff;
+    box-shadow: 0 8px 22px -6px rgba(37, 99, 235, 0.65);
+}
+
+.app-showcase-frame {
+    background: #09101d;
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.55);
+}
+
+.app-browser-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 18px;
+    background: #111c33;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.app-browser-bar span {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+}
+
+.app-browser-bar span:nth-child(1) { background: #f87171; }
+.app-browser-bar span:nth-child(2) { background: #fbbf24; }
+.app-browser-bar span:nth-child(3) { background: #34d399; }
+
+.app-browser-bar small {
+    margin-left: 10px;
+    color: #94a3b8;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.app-showcase-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: opacity 0.2s ease;
+}
+
+.app-showcase-caption {
+    margin: 0;
+    padding: 14px 20px;
+    background: #111c33;
+    border-top: 1px solid rgba(148, 163, 184, 0.16);
+    color: #e2e8f0;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+@media (max-width: 600px) {
+    .app-showcase-wrap {
+        padding: 24px 14px;
+        border-radius: 18px;
+    }
+
+    .app-showcase-header h3 {
+        font-size: 22px;
+    }
+
+    .app-tab-btn {
+        font-size: 13px;
+        padding: 8px 14px;
+    }
+}
+
+/* ================= BOTÃO FLUTUANTE SEM SUBLINHADO ================= */
+.chatbot-float-btn,
+.chatbot-float-btn:hover,
+.chatbot-float-btn:visited {
+    text-decoration: none;
+}
+
+@media (max-width: 600px) {
+    .app-showcase-header h3 {
+        font-size: 22px;
+    }
+
+    .app-tab-btn {
+        font-size: 13px;
+        padding: 8px 14px;
+    }
+}
+
+/* ================= FALE CONOSCO DIRETAMENTE (TAMANHO EQUILIBRADO) ================= */
+.contato-direto-box {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 12px;
+    max-width: 420px;
+    width: 100%;
+}
+
+.contato-direto-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    min-height: 56px;
+    box-sizing: border-box;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 14px;
+    text-decoration: none;
+    color: #1e3a8a;
+    transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.contato-direto-item:hover {
+    transform: translateY(-2px);
+    background: #dbeafe;
+    border-color: #60a5fa;
+    box-shadow: 0 8px 20px -10px rgba(29, 78, 216, 0.3);
+}
+
+.contato-direto-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.contato-direto-icon {
+    width: 24px !important;
+    height: 24px !important;
+    min-width: 24px;
+    max-width: 24px;
+    max-height: 24px;
+    object-fit: contain;
+    display: block;
+    flex-shrink: 0;
+}
+
+.contato-direto-info {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+}
+
+.contato-direto-label {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #2563eb;
+    line-height: 1.2;
+}
+
+.contato-direto-valor {
+    font-size: 14px;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.3;
+    word-break: break-word;
+}
+
+.contato-direto-seta {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1d4ed8;
+    flex-shrink: 0;
+}
+
+.contato-nota-extra {
+    margin-top: 4px;
+    padding: 12px 14px;
+    background: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    border-radius: 12px;
+    color: #475569;
+    font-size: 13px;
+    line-height: 1.45;
+}
+
+/* ================= CARD DESTAQUE ATENDIMENTO NANO ================= */
+.nano-atendimento-card {
+    margin-top: 6px;
+    padding: 20px;
+    background: linear-gradient(160deg, #0b1324 0%, #132342 100%);
+    border: 1px solid rgba(96, 165, 250, 0.35);
+    border-radius: 18px;
+    color: #f8fafc;
+    box-shadow: 0 16px 34px -16px rgba(15, 23, 42, 0.45);
+}
+
+.nano-atendimento-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.nano-badge {
+    background: rgba(59, 130, 246, 0.24);
+    color: #93c5fd;
+    border: 1px solid rgba(96, 165, 250, 0.4);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+
+.nano-status {
+    color: #4ade80;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.nano-atendimento-card h4 {
+    margin: 0 0 8px;
+    font-size: 18px;
+    font-weight: 800;
+    color: #ffffff;
+}
+
+.nano-atendimento-card p {
+    margin: 0 0 14px;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: #cbd5e1;
+}
+
+.nano-topicos {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.nano-topicos li {
+    position: relative;
+    padding-left: 18px;
+    font-size: 13px;
+    color: #e2e8f0;
+}
+
+.nano-topicos li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: #60a5fa;
+    font-weight: 800;
+}
+
+.nano-cta-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.nano-cta-btn:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.08);
+    box-shadow: 0 10px 22px -8px rgba(37, 99, 235, 0.7);
+}
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">FinanceIA</a>
+            <nav>
+                <a href="#">Início</a>
+                <a href="#conteudos">Conteúdos</a>
+                <a href="#planos">Planos</a>
+                <a href="#ajuda">Central de Ajuda</a>
+                <a href="#quem-somos">Quem Somos</a>
+                <a href="javascript:void(0)" id="btn-auth" class="btn-nav" onclick="abrirModalAuth()">Sua Conta</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="hero">
+        <div class="hero-container">
+            <div class="hero-text">
+                <div class="hero-badge">✦ IA Aplicada ao Nanoempreendedor</div>
+                <h1>O simulador que <span> organiza </span> o seu negócio.</h1>
+                <p>A solução simples, intuitiva e acessível para controle de receitas, despesas e lucros do nanoempreendedor, sem planilhas difíceis nem burocracia.</p>
+                <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px;">
+                    <a href="#planos" class="btn-primary">Ver Planos do Projeto →</a>
+                    <a href="#ajuda" class="btn-secondary" style="margin-left: 0;">Falar com a Equipe</a>
+                </div>
+            </div>
+            
+           <div class="hero-robo-container">
+                <img 
+                    src="nano-robo.png"
+                    alt="Robô Nano — Assistente Financeiro" 
+                    class="robo-nano-animado"
+                />
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="stat-box reveal">
+            <p>"De acordo com o IBGE, 48% das empresas brasileiras fecham em até três anos e o principal motivo é a falta de gestão financeira."</p>
+        </div>
+
+        <div class="grid-3 reveal">
+            <div class="card">
+                <span class="blog-tag">Tempo Real</span>
+                <h3>Fluxo de Caixa</h3>
+                <p>Simule suas entradas e saídas de dinheiro em tempo real sem complicações burocráticas.</p>
+            </div>
+            <div class="card">
+                <span class="blog-tag">Clareza</span>
+                <h3>Relatórios</h3>
+                <p>Demonstrações financeiras automáticas explicadas de um jeito que você realmente entende.</p>
+            </div>
+            <div class="card">
+                <span class="blog-tag">Nano IA</span>
+                <h3>Assistente com IA</h3>
+                <p>Uma Inteligência Artificial integrada para responder suas dúvidas de negócios instantaneamente.</p>
+            </div>
+        </div>
+    </div>
+
+<section class="app-showcase-wrap" aria-label="Demonstração das telas do FinanceIA">
+    <div class="app-showcase-header">
+        <span class="app-showcase-badge">POR DENTRO DO FINANCEIA</span>
+        <h3>Veja o FinanceIA na prática</h3>
+        <p>Alterne entre as telas para ver como o controle financeiro e o apoio do Nano funcionam no dia a dia.</p>
+    </div>
+
+    <div class="app-showcase-tabs" role="tablist">
+        <button
+            type="button"
+            class="app-tab-btn is-active"
+            role="tab"
+            aria-selected="true"
+            data-img="./tela-painel-controle.jpg"
+            data-alt="Painel principal do FinanceIA com Venda Rápida, DRE e análise de lucro do mês"
+            data-caption="Painel de Controle: acompanhe Venda Rápida, DRE, vencimentos e análise de lucro do mês em um só lugar."
+        >
+            Fluxo de Caixa
+        </button>
+
+        <button
+            type="button"
+            class="app-tab-btn"
+            role="tab"
+            aria-selected="false"
+            data-img="./tela-lancamento-receita.jpg"
+            data-alt="Tela de Registrar Receita à prazo do FinanceIA com leitura OCR e data de vencimento"
+            data-caption="Lançamentos e OCR: registre receitas a prazo com vencimento, regime contábil e leitura automática de comprovantes."
+        >
+            Relatórios & Lançamentos
+        </button>
+
+        <button
+            type="button"
+            class="app-tab-btn"
+            role="tab"
+            aria-selected="false"
+            data-img="./tela-assistente-nano.jpg"
+            data-alt="Tela do Assistente Nano tirando dúvidas financeiras"
+            data-caption="Assistente Nano: tire dúvidas rápidas sobre custos, receitas e organização financeira."
+        >
+            Assistente Nano
+        </button>
+    </div>
+
+    <div class="app-showcase-frame">
+        <div class="app-browser-bar">
+            <span></span><span></span><span></span>
+            <small>app.financeia.com.br</small>
+        </div>
+        <img
+            id="appShowcaseImg"
+            src="./tela-painel-controle.jpg"
+            alt="Painel principal do FinanceIA com Venda Rápida, DRE e análise de lucro do mês"
+            class="app-showcase-img"
+        >
+        <p id="appShowcaseCaption" class="app-showcase-caption">
+            Painel de Controle: acompanhe Venda Rápida, DRE, vencimentos e análise de lucro do mês em um só lugar.
+        </p>
+    </div>
+</section>
+    <section id="conteudos">
+        <div class="container">
+            <h2 class="section-title reveal">Conteúdos &amp; Novidades</h2>
+            
+            <div class="grid-3 reveal" id="blog-posts-container">
+                <p class="loading-text">Buscando postagens mais recentes do blog...</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="planos">
+        <div class="container">
+            <h2 class="section-title reveal">Planos do Aplicativo simulador</h2>
+            <div class="plans-container reveal">
+                <div class="plan-card">
+                    <div>
+                        <span class="blog-tag">Essencial</span>
+                        <h3>Plano Inicial</h3>
+                        <div class="price">R$ 0</div>
+                        <ul class="plan-features">
+                           <li>Fluxo de caixa</li>
+<li>Registro de receitas e despesas</li>
+<li>Relatórios mensais</li>
+<li>Venda rápida com atalhos personalizáveis (1-Clique)</li>
+<li>Leitura de comprovantes Pix e notas fiscais via OCR</li>
+<li>Assistente financeiro (chatbot Nano)</li>
+<li>Integração com nuvem</li>
+
+                        </ul>
+                    </div>
+                    <a href="#ajuda" class="btn-secondary" style="margin-left: 0; width: 100%; background: #1e293b; border-color: #1e293b; color: #ffffff;">Começar Grátis</a>
+                </div>
+                <div class="plan-card premium">
+                    <div class="plan-badge">Plano Premium</div>
+                    <div>
+                        <span class="blog-tag">Inteligência Completa</span>
+                        <h3>Plano Premium IA</h3>
+                        <div class="price">Em breve</div>
+                        <ul class="plan-features">
+                            <li>Em Breve</li>
+                        
+                        </ul>
+                    </div>
+                    <a href="#ajuda" class="btn-primary" style="width: 100%; text-align: center;">Garantir Novidades da IA →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="ajuda">
+        <div class="container">
+            <h2 class="section-title reveal">Central de Ajuda &amp; Contato</h2>
+            <div class="help-container reveal">
+                <div>
+                    <h3 style="margin-bottom: 20px;">Perguntas Frequentes</h3>
+                    <details>
+                        <summary>Como a simulador ajuda nas finanças do meu negócio?</summary>
+                        <p>O simulador ajuda a controlar e monitorar as movimentações financeiras.</p>
+                    </details>
+                    <details>
+                        <summary>O site e o aplicativo usam a mesma conta?</summary>
+                        <p>Sim! Os dados de acesso que você cadastrar no aplicativo serão exatamente os mesmos utilizados para fazer login no nosso portal web.</p>
+                    </details>
+                    <details>
+                        <summary>O projeto é gratuito?</summary>
+                        <p>A nossa proposta inicial conta com um Produto Mínimo Viável totalmente funcional e acessível de forma gratuita.</p>
+                    </details>
+
+                   <div class="contato-direto-box">
+    <p style="font-weight: 700; color: #091534; margin-bottom: 4px;">Fale Conosco Diretamente:</p>
+
+    <a href="https://wa.me/5513991434219" target="_blank" rel="noopener noreferrer" class="contato-direto-item">
+        <div class="contato-direto-left">
+            <img src="whatssap.png" alt="WhatsApp" class="contato-direto-icon">
+            <div class="contato-direto-info">
+                <span class="contato-direto-label">WhatsApp (Nano)</span>
+                <span class="contato-direto-valor">(13) 99143-4219</span>
+            </div>
+        </div>
+        <span class="contato-direto-seta">→</span>
+    </a>
+
+    <a href="https://instagram.com/financeia" target="_blank" rel="noopener noreferrer" class="contato-direto-item">
+        <div class="contato-direto-left">
+            <img src="instagram.png" alt="Instagram" class="contato-direto-icon">
+            <div class="contato-direto-info">
+                <span class="contato-direto-label">Instagram</span>
+                <span class="contato-direto-valor">@financeIA</span>
+            </div>
+        </div>
+        <span class="contato-direto-seta">→</span>
+    </a>
+
+    <a href="mailto:contato.financeia@gmail.com" class="contato-direto-item">
+        <div class="contato-direto-left">
+            <img src="gmail.png" alt="E-mail" class="contato-direto-icon">
+            <div class="contato-direto-info">
+                <span class="contato-direto-label">E-mail</span>
+                <span class="contato-direto-valor">contato.financeia@gmail.com</span>
+            </div>
+        </div>
+        <span class="contato-direto-seta">→</span>
+    </a>
+
+  <div class="nano-atendimento-card">
+    <div class="nano-atendimento-top">
+        <span class="nano-badge">IA NO WHATSAPP</span>
+        <span class="nano-status">● Online</span>
+    </div>
+
+    <h4>Atendimento direto com a Nano</h4>
+    <p>Tire dúvidas rápidas sem sair da sua rotina: peça ajuda com lançamentos, fluxo de caixa, custos e organização financeira direto no WhatsApp.</p>
+
+    <ul class="nano-topicos">
+        <li>Dúvidas sobre receitas, custos e DRE</li>
+        <li>Ajuda para registrar lançamentos e vencimentos</li>
+        <li>Suporte rápido no dia a dia do sistema</li>
+    </ul>
+
+    <a href="https://wa.me/5513991434219" target="_blank" rel="noopener noreferrer" class="nano-cta-btn">
+        Conversar com a Nano agora →
+    </a>
+</div>
+</div>
+</div>
+                <div id="contact-area">
+                    <h3 style="margin-bottom: 20px;">Fale Conosco</h3>
+                    
+                    <form id="contact-form" action="https://formspree.io/f/xjgqropn" method="POST">
+                        <div class="form-group">
+                            <label>Nome</label>
+                            <input type="text" name="nome" placeholder="Seu nome completo" required>
+                        </div>
+                        <div class="form-group">
+                            <label>E-mail</label>
+                            <input type="email" name="_replyto" placeholder="seu@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Telefone (Opcional)</label>
+                            <input type="tel" name="telefone" placeholder="(13) 99143-4219">
+                        </div>
+                        <div class="form-group">
+                            <label>Mensagem</label>
+                            <textarea rows="4" name="mensagem" placeholder="Como podemos ajudar?" required></textarea>
+                        </div>
+                        <button type="submit" id="submit-btn" class="btn-primary" style="width: 100%;">Enviar Mensagem Agora →</button>
+                    </form>
+
+                    <div id="success-message" class="success-box" style="display: none;">
+                        <div class="success-icon">✓</div>
+                        <h4>Mensagem Enviada!</h4>
+                        <p>Obrigado pelo contato. Recebemos seu feedback, nossa equipe entrará em contato em breve. Fique atento ao seu e-mail e ao seu telefone.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="quem-somos" class="quem-somos-section">
+    <div class="quem-somos-header">
+        <h2>Quem Somos</h2>
+        <div class="quem-somos-linha"></div>
+        <h3>Conheça a equipe por trás do projeto FinanceIA</h3>
+    </div>
+
+    <div class="equipe-carrossel">
+        <div class="equipe-track">
+            <!-- Bloco 1 (Original - 5 integrantes) -->
+            <div class="membro-card">
+                <div class="membro-foto-wrap">
+                    <img src="anajulia.jpeg"Ana Julia Emidio">
+                </div>
+                <h3 class="membro-nome">Ana Julia Emidio</h3>
+                <span class="membro-cargo">Desenvolvedora</span>
+            </div>
+
+            <div class="membro-card">
+                <div class="membro-foto-wrap">
+                    <img src="luana.jpeg" alt="Luana Cristina">
+                </div>
+                <h3 class="membro-nome">Luana Cristina</h3>
+                <span class="membro-cargo">Documentadora</span>
+            </div>
+
+            <div class="membro-card">
+                <div class="membro-foto-wrap">
+                    <img src="moises.jpeg" alt="Moisés Barbosa">
+                </div>
+                <h3 class="membro-nome">Moisés Barbosa</h3>
+                <span class="membro-cargo">Desenvolvedor</span>
+            </div>
+
+            <div class="membro-card">
+                <div class="membro-foto-wrap">
+                    <img src="vivian.jpeg" alt="Vivian Quinelli">
+                </div>
+                <h3 class="membro-nome">Vivian Quinelli</h3>
+                <span class="membro-cargo">Documentadora</span>
+            </div>
+
+            <div class="membro-card">
+                <div class="membro-foto-wrap">
+                    <img src="giovana.jpeg" alt="Giovana">
+                </div>
+                <h3 class="membro-nome">Giovana</h3>
+                <span class="membro-cargo">Documentadora</span>
+            </div>
+
+            <!-- Bloco 2 (Duplicado para o giro contínuo não cortar nem pular) -->
+            <div class="membro-card" aria-hidden="true">
+                <div class="membro-foto-wrap">
+                    <img src="anajulia.jpeg" alt="">
+                </div>
+                <h3 class="membro-nome">Ana Julia Emidio</h3>
+                <span class="membro-cargo">Desenvolvedora</span>
+            </div>
+
+            <div class="membro-card" aria-hidden="true">
+                <div class="membro-foto-wrap">
+                    <img src="luana.jpeg" alt="">
+                </div>
+                <h3 class="membro-nome">Luana Cristina</h3>
+                <span class="membro-cargo">Documentadora</span>
+            </div>
+
+            <div class="membro-card" aria-hidden="true">
+                <div class="membro-foto-wrap">
+                    <img src="moises.jpeg" alt="">
+                </div>
+                <h3 class="membro-nome">Moisés Barbosa</h3>
+                <span class="membro-cargo">Desenvolvedor</span>
+            </div>
+
+            <div class="membro-card" aria-hidden="true">
+                <div class="membro-foto-wrap">
+                    <img src="vivian.jpeg" alt="">
+                </div>
+                <h3 class="membro-nome">Vivian Quinelli</h3>
+                <span class="membro-cargo">Documentadora</span>
+            </div>
+
+            <div class="membro-card" aria-hidden="true">
+                <div class="membro-foto-wrap">
+                    <img src="giovana.jpeg" alt="">
+                </div>
+                <h3 class="membro-nome">Giovana</h3>
+                <span class="membro-cargo">Documentadora</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+   <footer>
+    <p>
+        &copy; 2026 FinanceIA · Gestão Financeira · Desenvolvido por 
+        <a href="https://www.instagram.com/theneopixel/" target="_blank" rel="noopener noreferrer" style="color: #38bdf8; font-weight: 700; text-decoration: none;">
+            NeoPixel
+        </a>
+    </p>
+</footer>
+
+    <!-- ÍCONE FLUTUANTE DO CHATBOT (ROBOZINHO) -->
+    <a href="https://wa.me/5513991434219" target="_blank" rel="noopener noreferrer" class="chatbot-float-btn" aria-label="Falar com o chatbot do Nano no WhatsApp" title="Falar com o Chatbot no WhatsApp">
+        <span class="chatbot-float-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2v3" />
+                <circle cx="12" cy="2" r="1" fill="currentColor" />
+                <rect x="4" y="6" width="16" height="12" rx="3" />
+                <path d="M2 10h2" />
+                <path d="M20 10h2" />
+                <circle cx="9" cy="11.5" r="1.3" fill="currentColor" stroke="none" />
+                <circle cx="15" cy="11.5" r="1.3" fill="currentColor" stroke="none" />
+                <path d="M9 15h6" />
+            </svg>
+        </span>
+        <span class="chatbot-float-label">Chatbot Nano</span>
+    </a>
+
+    <div id="modal-auth" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(9, 21, 52, 0.72); backdrop-filter: blur(6px); z-index: 2000; justify-content: center; align-items: center; padding: 16px;">
+        <div style="background: #ffffff; padding: 32px; border-radius: 18px; width: 100%; max-width: 420px; box-shadow: 0 25px 50px -12px rgba(9, 21, 52, 0.45); border-top: 5px solid #2563eb; position: relative; animation: fadeUp 0.25s ease-out;">
+            
+            <button onclick="fecharModalAuth()" style="position: absolute; top: 14px; right: 16px; background: #f1f5f9; border: none; width: 32px; height: 32px; border-radius: 50%; font-size: 20px; line-height: 1; cursor: pointer; color: #334155;">&times;</button>
+            
+            <div id="container-login">
+                <h3 style="margin-bottom: 20px; text-align: center; color: #091534;">Entrar no FinanceIA</h3>
+                <form id="form-login" onsubmit="loginUsuario(event)" style="border: none; box-shadow: none; padding: 0;">
+                    <div class="form-group">
+                        <label>E-mail</label>
+                        <input type="email" id="login-email" placeholder="seu@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Senha</label>
+                        <input type="password" id="login-senha" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn-primary" style="width: 100%; margin-top: 10px;">Entrar na Conta →</button>
+                </form>
+                <p style="margin-top: 20px; text-align: center; font-size: 14px; color: #64748b;">
+                    Não tem conta? <a href="javascript:void(0)" onclick="alternarAbasAuth('cadastro')" style="color: #1d4ed8; text-decoration: none; font-weight: 700;">Cadastre-se</a>
+                </p>
+            </div>
+
+            <div id="container-cadastro" style="display: none;">
+                <h3 style="margin-bottom: 20px; text-align: center; color: #091534;">Criar Nova Conta</h3>
+                <form id="form-cadastro" onsubmit="cadastrarUsuario(event)" style="border: none; box-shadow: none; padding: 0;">
+                    <div class="form-group">
+                        <label>Nome Completo</label>
+                        <input type="text" id="cadastro-nome" placeholder="Seu nome" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Telefone</label>
+                        <input type="tel" id="cadastro-telefone" placeholder="(13) 99143-4219" required>
+                    </div>
+                    <div class="form-group">
+                        <label>E-mail</label>
+                        <input type="email" id="cadastro-email" placeholder="seu@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Senha (mínimo 6 caracteres)</label>
+                        <input type="password" id="cadastro-senha" placeholder="••••••••" minlength="6" required>
+                    </div>
+                    <button type="submit" class="btn-primary" style="width: 100%; margin-top: 10px; background: linear-gradient(135deg, #059669 0%, #10b981 100%);">Criar Conta Gratuita →</button>
+                </form>
+                <p style="margin-top: 20px; text-align: center; font-size: 14px; color: #64748b;">
+                    Já tem conta? <a href="javascript:void(0)" onclick="alternarAbasAuth('login')" style="color: #1d4ed8; text-decoration: none; font-weight: 700;">Fazer Login</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script>
+        // --- 0. CONFIGURAÇÃO E AUTENTICAÇÃO DO SUPABASE ---
+        const SUPABASE_URL = "https://hqrtrdysjjkyaswzkeyi.supabase.co"; 
+        const SUPABASE_KEY = "sb_publishable_zt4pzdYvYc5PhzeRchih9Q_YSw1Z5n7";     
+
+        const _supabase = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+        function abrirModalAuth() {
+            const btnAuth = document.getElementById('btn-auth');
+            if (btnAuth.innerText === "Sair") {
+                logoutUsuario();
+                return;
+            }
+            document.getElementById('modal-auth').style.display = 'flex';
+        }
+
+        function fecharModalAuth() {
+            document.getElementById('modal-auth').style.display = 'none';
+        }
+
+        function alternarAbasAuth(aba) {
+            if (aba === 'cadastro') {
+                document.getElementById('container-login').style.display = 'none';
+                document.getElementById('container-cadastro').style.display = 'block';
+            } else {
+                document.getElementById('container-login').style.display = 'block';
+                document.getElementById('container-cadastro').style.display = 'none';
+            }
+        }
+
+        async function cadastrarUsuario(event) {
+            event.preventDefault();
+            const nome = document.getElementById('cadastro-nome').value;
+            const telefone = document.getElementById('cadastro-telefone').value;
+            const email = document.getElementById('cadastro-email').value;
+            const password = document.getElementById('cadastro-senha').value;
+
+            const { data, error } = await _supabase.auth.signUp({ 
+                email, 
+                password,
+                options: {
+                    data: {
+                        full_name: nome,
+                        phone_number: telefone
+                    }
+                }
+            });
+
+            if (error) {
+                alert("Erro ao cadastrar: " + error.message);
+            } else {
+                alert("Cadastro realizado com sucesso! Se configurou confirmação, cheque seu e-mail.");
+                alternarAbasAuth('login');
+            }
+        }
+
+        async function loginUsuario(event) {
+            event.preventDefault();
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-senha').value;
+
+            const { data, error } = await _supabase.auth.signInWithPassword({ email, password });
+
+            if (error) {
+                alert("Erro no login: " + error.message);
+            } else {
+                fecharModalAuth();
+                document.getElementById('form-login').reset();
+            }
+        }
+
+        async function logoutUsuario() {
+            const { error } = await _supabase.auth.signOut();
+            if (error) alert("Erro ao sair: " + error.message);
+        }
+
+        function carregarTelaMinhasContas() {
+            console.log("Botão clicado! Futuramente carregará os dados do Supabase.");
+            alert("Aqui abrirá o seu painel de receitas, despesas e custos!");
+        }
+
+        _supabase.auth.onAuthStateChange((event, session) => {
+            const btnAuth = document.getElementById('btn-auth');
+            const menuContainer = document.querySelector('.navbar-menu') || document.querySelector('.nav') || document.querySelector('nav'); 
+
+            if (session) {
+                btnAuth.innerText = "Sair";
+                btnAuth.style.background = "linear-gradient(135deg, #dc2626 0%, #ef4444 100%)";
+                btnAuth.onclick = logoutUsuario;
+                console.log("Usuário conectado:", session.user.email);
+
+                if (menuContainer && !document.getElementById('menu-minhas-contas')) {
+                    const linkMinhasContas = document.createElement('a');
+                    linkMinhasContas.id = 'menu-minhas-contas';
+                    linkMinhasContas.href = '#minhas-contas';
+                    linkMinhasContas.innerText = 'Minhas Contas';
+                    linkMinhasContas.style.cursor = 'pointer';
+                    linkMinhasContas.style.marginLeft = '15px';
+                    linkMinhasContas.addEventListener('click', carregarTelaMinhasContas);
+
+                    menuContainer.appendChild(linkMinhasContas);
+                }
+            } else {
+                btnAuth.innerText = "Sua Conta";
+                btnAuth.style.background = "linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%)";
+                btnAuth.onclick = () => {
+                    if (typeof abrirModalAuth === "function") {
+                        abrirModalAuth();
+                    }
+                    if (typeof alternarAbasAuth === "function") {
+                        alternarAbasAuth('login');
+                    }
+                };
+                const linkExistente = document.getElementById('menu-minhas-contas');
+                if (linkExistente) {
+                    linkExistente.remove();
+                }
+            }
+        });
+       // --- 1. SCRIPT DO FORMULÁRIO (FORMSPREE) ---
+        const form = document.getElementById('contact-form');
+        const successMessage = document.getElementById('success-message');
+        const submitBtn = document.getElementById('submit-btn');
+
+        form.addEventListener('submit', function(event) {
+            event.preventDefault(); 
+            submitBtn.innerText = "Enviando...";
+            submitBtn.disabled = true;
+
+            const data = new FormData(form);
+
+            fetch(form.action, {
+                method: form.method,
+                body: data,
+                headers: { 'Accept': 'application/json' }
+            }).then(response => {
+                if (response.ok) {
+                    form.style.display = 'none'; 
+                    successMessage.style.display = 'block'; 
+                    form.reset(); 
+                } else {
+                    submitBtn.innerText = "Enviar Mensagem Agora →";
+                    submitBtn.disabled = false;
+                    alert('Ops! Ocorreu um problema ao enviar.');
+                }
+            }).catch(error => {
+                submitBtn.innerText = "Enviar Mensagem Agora →";
+                submitBtn.disabled = false;
+                alert('Erro de conexão.');
+            });
+        });
+
+        // --- 2. SCRIPT DE INTEGRAÇÃO DO SEU BLOG ---
+        const BLOG_API_URL = "https://public-api.wordpress.com/wp/v2/sites/financeiablog.wordpress.com/posts?per_page=3";
+
+        function loadBlogPosts() {
+            const container = document.getElementById('blog-posts-container');
+
+            fetch(BLOG_API_URL)
+                .then(response => response.json())
+                .then(posts => {
+                    container.innerHTML = "";
+
+                    if (!posts || posts.length === 0 || posts.message === "Site privado") {
+                        container.innerHTML = `<p class="loading-text">Nenhum post público encontrado. Lembre-se de Lançar/Publicar seu site no painel do WordPress!</p>`;
+                        return;
+                    }
+
+                    posts.forEach(post => {
+                        const card = document.createElement('div');
+                        card.className = "card blog-card";
+
+                        let summaryText = post.excerpt.rendered.replace(/<[^>]*>/g, '');
+                        if (summaryText.length > 120) {
+                            summaryText = summaryText.substring(0, 120) + "...";
+                        }
+
+                        card.innerHTML = `
+                            <div class="blog-content">
+                                <span class="blog-tag">Novidade</span>
+                                <h3 style="font-size: 18px; margin-bottom: 10px; text-align: left;">${post.title.rendered}</h3>
+                                <p style="text-align: left; font-size: 14px; color: #475569;">${summaryText}</p>
+                                <a href="${post.link}" target="_blank" rel="noopener noreferrer" class="blog-link">Leia mais no Blog da financeIA →</a>
+                            </div>
+                        `;
+                        container.appendChild(card);
+                    });
+                })
+                .catch(error => {
+                    console.error("Erro ao carregar o blog:", error);
+                    container.innerHTML = `<p class="loading-text" style="color: #ef4444;">Não foi possível carregar as novidades do blog. Verifique se o site do WordPress está publicado como público.</p>`;
+                });
+        }
+
+        loadBlogPosts();
+
+        // --- 3. ANIMAÇÕES DE REVELAÇÃO AO ROLAR (SCROLL REVEAL) ---
+        document.addEventListener('DOMContentLoaded', () => {
+            const revealElements = document.querySelectorAll('.reveal');
+
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries, obs) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('active');
+                            obs.unobserve(entry.target);
+                        }
+                    });
+                }, {
+                    threshold: 0.12,
+                    rootMargin: '0px 0px -40px 0px'
+                });
+
+                revealElements.forEach(el => observer.observe(el));
+            } else {
+                revealElements.forEach(el => el.classList.add('active'));
+            }
+        });
+    </script>
+   <a
+    href="5513991434219"
+    target="_blank"
+    rel="noopener noreferrer"
+    id="chatbot-float-btn"
+    class="chatbot-float-btn"
+    aria-label="Abrir WhatsApp do Chatbot Nano"
+>
+    <span class="chatbot-ola-badge">
+        Olá! Sou o Assistente Nano!
+        <span class="chatbot-ola-count">1</span>
+    </span>
+
+    <span class="chatbot-sparkle s1">✦</span>
+    <span class="chatbot-sparkle s2">✦</span>
+    <span class="chatbot-sparkle s3">✦</span>
+
+    <span class="chatbot-avatar-wrap">
+        <img src="./nano-robo.jpg" alt="Robô Nano" class="chatbot-avatar-img">
+    </span>
+
+    <span class="chatbot-float-label">Chatbot Nano</span>
+    <span class="chatbot-online-dot"></span>
+</a>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const tabs = document.querySelectorAll('.app-tab-btn');
+    const img = document.getElementById('appShowcaseImg');
+    const caption = document.getElementById('appShowcaseCaption');
+
+    if (!tabs.length || !img || !caption) return;
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        tabs.forEach((t) => {
+          t.classList.remove('is-active');
+          t.setAttribute('aria-selected', 'false');
+        });
+
+        tab.classList.add('is-active');
+        tab.setAttribute('aria-selected', 'true');
+
+        const novaImg = tab.getAttribute('data-img');
+        const novoAlt = tab.getAttribute('data-alt');
+        const novaLegenda = tab.getAttribute('data-caption');
+
+        if (novaImg) img.src = novaImg;
+        if (novoAlt) img.alt = novoAlt;
+        if (novaLegenda) caption.textContent = novaLegenda;
+      });
+    });
+  });
+</script>
+</body>
+</html>
