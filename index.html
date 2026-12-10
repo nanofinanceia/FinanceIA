@@ -1720,6 +1720,78 @@
         </p>
     </div>
 </section>
+
+    <!-- BOTÃO INSTALAR APP (APP EM OUTRO REPOSITÓRIO) -->
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px; margin: 24px 0; font-family: sans-serif;">
+  <button
+    type="button"
+    onclick="abrirModalInstalarApp()"
+    style="padding: 12px 20px; border-radius: 10px; border: 1px solid #0891b2; background: #06b6d4; color: #0f172a; font-weight: 700; font-size: 0.95rem; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;"
+  >
+    <span>Instalar app</span>
+  </button>
+  <span style="font-size: 0.8rem; color: #64748b;">
+    Abre o aplicativo e mostra como salvar na tela inicial
+  </span>
+</div>
+
+<!-- MODAL DE INSTRUÇÃO PARA INSTALAR O APP -->
+<div
+  id="modal-instalar-app"
+  style="display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72); z-index: 9999; align-items: center; justify-content: center; padding: 16px; font-family: sans-serif;"
+>
+  <div style="background: #0f172a; color: #f8fafc; border: 1px solid #334155; border-radius: 14px; max-width: 480px; width: 100%; padding: 24px; line-height: 1.55;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+      <h3 style="margin: 0; font-size: 1.15rem; color: #38bdf8;">Instalar aplicativo FinanceIA</h3>
+      <button
+        type="button"
+        onclick="fecharModalInstalarApp()"
+        style="background: none; border: none; color: #94a3b8; font-size: 1.35rem; cursor: pointer;"
+      >
+        ✕
+      </button>
+    </div>
+
+    <p style="margin: 0 0 12px; font-size: 0.9rem; color: #cbd5e1;">
+      O aplicativo está em um endereço próprio. Abra o app e siga o passo do seu dispositivo para fixá-lo na tela:
+    </p>
+
+    <ul style="margin: 0 0 18px; padding-left: 18px; font-size: 0.88rem; color: #e2e8f0;">
+      <li style="margin-bottom: 6px;"><strong>Android / Chrome:</strong> abra o link do app, toque nos três pontinhos (⋮) e escolha <em>Instalar aplicativo</em> ou <em>Adicionar à tela inicial</em>.</li>
+      <li style="margin-bottom: 6px;"><strong>iPhone / Safari:</strong> abra o link do app, toque em <em>Compartilhar</em> (ícone de enviar/subir) e depois em <em>Adicionar à Tela de Início</em>.</li>
+      <li><strong>Computador (Chrome / Edge):</strong> abra o link do app e clique no ícone de instalar na barra de endereço ou no menu do navegador.</li>
+    </ul>
+
+    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+      <a
+        href="https://SEU-LINK-DO-APP-AQUI.com"
+        target="_blank"
+        rel="noopener noreferrer"
+        style="flex: 1; text-align: center; padding: 11px 16px; border-radius: 8px; background: #06b6d4; color: #0f172a; font-weight: 700; text-decoration: none; font-size: 0.92rem;"
+      >
+        Abrir e instalar app
+      </a>
+      <button
+        type="button"
+        onclick="fecharModalInstalarApp()"
+        style="padding: 11px 14px; border-radius: 8px; border: 1px solid #475569; background: transparent; color: #cbd5e1; cursor: pointer; font-size: 0.9rem;"
+      >
+        Fechar
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  function abrirModalInstalarApp() {
+    document.getElementById('modal-instalar-app').style.display = 'flex';
+  }
+
+  function fecharModalInstalarApp() {
+    document.getElementById('modal-instalar-app').style.display = 'none';
+  }
+</script>
+    
     <section id="conteudos">
         <div class="container">
             <h2 class="section-title reveal">Conteúdos &amp; Novidades</h2>
